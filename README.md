@@ -32,42 +32,38 @@ https://github.com/user-attachments/assets/4c16c88b-ea4b-4eb7-a468-8c5e322b85a1
 
 https://github.com/user-attachments/assets/11bf77cd-0008-4ae2-afe1-c60c0450d37c
 
-### 3. Kanvis Studio 3.0 最新版：50 特效与调用教程宣传片（00:55）
-
-https://github.com/user-attachments/assets/91e1f634-aa97-411d-838d-c3ed19b5387e
-
 ### 更多 3.0 演示视频（点击展开即可在线播放）
 
 <details>
-<summary><strong>4. 全智能体剪辑 Skill 实战演示（Agent 端到端自动成片 · 00:45）</strong></summary>
+<summary><strong>3. 全智能体剪辑 Skill 实战演示（Agent 端到端自动成片 · 00:45）</strong></summary>
 
 https://github.com/user-attachments/assets/52db338a-737f-4fc9-a1f2-e0b5394434cc
 
 </details>
 
 <details>
-<summary><strong>5. Kanvis 动效工作台 V3：50 特效全览宣传片（00:41）</strong></summary>
+<summary><strong>4. Kanvis 动效工作台 V3：50 特效全览宣传片（00:41）</strong></summary>
 
 https://github.com/user-attachments/assets/113de4a0-c61e-4de2-9561-9430bf00f272
 
 </details>
 
 <details>
-<summary><strong>6. Kanvis Studio V3：数字人动态编排演示（00:40）</strong></summary>
+<summary><strong>5. Kanvis Studio V3：数字人动态编排演示（00:40）</strong></summary>
 
 https://github.com/user-attachments/assets/7060c854-2c4e-4805-8e04-73d1014e975d
 
 </details>
 
 <details>
-<summary><strong>7. 开放式 AI 剪辑底层协议大公开（架构设计与协议拆解 · 03:49）</strong></summary>
+<summary><strong>6. 开放式 AI 剪辑底层协议大公开（架构设计与协议拆解 · 03:49）</strong></summary>
 
 https://github.com/user-attachments/assets/fc58feb6-cc1f-4834-9bf9-e970153883c2
 
 </details>
 
 <details>
-<summary><strong>9. AI 代码可视化剪辑工作台演示（代码直出时间线预览 · 01:56）</strong></summary>
+<summary><strong>7. AI 代码可视化剪辑工作台演示（代码直出时间线预览 · 01:56）</strong></summary>
 
 https://github.com/user-attachments/assets/63d31b92-d37c-44f8-af6a-bc21eff7885e
 

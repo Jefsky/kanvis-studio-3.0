@@ -1,11 +1,9 @@
 # Kanvis Studio 3.0
 
-> Local-first, browser-based AI video editing workbench with auto-editing skills, a CapCut-aligned timeline, 50+ motion templates, AI-assisted caption editing, and pluggable render engines.
+> Local-first, browser-based AI video editing workbench with auto-editing skills, a CapCut-aligned timeline, built-in SVG motion catalog, AI-assisted caption editing, and pluggable render engines.
 
 <p align="center">
   <a href="https://kanvis-chen.github.io/kanvis-site/"><strong>🌐 官方网站 (Kanvis Site)</strong></a>
-  &nbsp;·&nbsp;
-  <a href="https://kanvis-chen.github.io/kanvis-site/motion-templates/"><strong>🎬 50 大口播动效在线体验页</strong></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/Kanvis-chen/kanvis-studio-3.0/releases/tag/demo-videos-v3"><strong>📦 3.0 高清演示合集</strong></a>
   &nbsp;·&nbsp;
@@ -24,7 +22,7 @@ Kanvis Studio is the standalone editing workbench that powers [Kanvis Video](htt
 
 ## 🎬 Kanvis Studio 3.0 演示视频合集（支持页面原地在线播放）
 
-> 以下均为 **Kanvis Studio 3.0（含 AI 自动剪辑 / 50 大口播高级动效 / 全智能体 Skill）** 演示视频，**可直接在当前页面点击播放（带声音、无需下载）**；如需下载 1080p 无损原片，请前往 [demo-videos-v3 Release](https://github.com/Kanvis-chen/kanvis-studio-3.0/releases/tag/demo-videos-v3)。
+> 以下均为 **Kanvis Studio 3.0（含 AI 自动剪辑 / 内置 SVG 动效组件 / 全智能体 Skill）** 演示视频，**可直接在当前页面点击播放（带声音、无需下载）**；如需下载 1080p 无损原片，请前往 [demo-videos-v3 Release](https://github.com/Kanvis-chen/kanvis-studio-3.0/releases/tag/demo-videos-v3)。
 
 ### 1. AI 自动剪辑实录（WorkBuddy 横屏 · 00:20）
 
@@ -55,21 +53,14 @@ https://github.com/user-attachments/assets/113de4a0-c61e-4de2-9561-9430bf00f272
 </details>
 
 <details>
-<summary><strong>6. 50 大口播高级动效模板全景演示（50 套镜头逐一展示 · 01:50）</strong></summary>
-
-https://github.com/user-attachments/assets/4952a70f-1dc3-4c83-abb8-7a951742d825
-
-</details>
-
-<details>
-<summary><strong>7. Kanvis Studio V3：数字人动态编排演示（00:40）</strong></summary>
+<summary><strong>6. Kanvis Studio V3：数字人动态编排演示（00:40）</strong></summary>
 
 https://github.com/user-attachments/assets/7060c854-2c4e-4805-8e04-73d1014e975d
 
 </details>
 
 <details>
-<summary><strong>8. 开放式 AI 剪辑底层协议大公开（架构设计与协议拆解 · 03:49）</strong></summary>
+<summary><strong>7. 开放式 AI 剪辑底层协议大公开（架构设计与协议拆解 · 03:49）</strong></summary>
 
 https://github.com/user-attachments/assets/fc58feb6-cc1f-4834-9bf9-e970153883c2
 

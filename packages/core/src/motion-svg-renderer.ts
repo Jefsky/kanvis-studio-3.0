@@ -103,6 +103,58 @@ function renderWithItem(input: MotionSvgInput, item: ReturnType<typeof getMotion
       return `<text x="${(width / 2 + driftX + k * 2.1).toFixed(1)}" y="${(mainY + k * 2.8).toFixed(1)}" text-anchor="middle" fill="${shade}" fill-opacity="${(0.88 - idx * 0.06).toFixed(2)}" font-size="${fz.toFixed(1)}" font-weight="900" letter-spacing="${tracking}">${title}</text>`;
     }).join("");
     body = `<defs><linearGradient id="tbFace${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="62%" stop-color="#f1f5f9"/><stop offset="100%" stop-color="#cbd5e1"/></linearGradient><linearGradient id="tbVig${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0b0f1c" stop-opacity="0.34"/><stop offset="35%" stop-color="#0b0f1c" stop-opacity="0.06"/><stop offset="100%" stop-color="#0b0f1c" stop-opacity="0.22"/></linearGradient><filter id="tbShd${seed}" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="6" dy="14" stdDeviation="12" flood-color="#020617" flood-opacity="0.62"/></filter><filter id="shd${seed}" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.25"/></filter></defs><rect width="100%" height="100%" fill="url(#tbVig${seed})"/><g opacity="${Math.min(1, p * 1.15).toFixed(3)}"><text x="${(width / 2 + driftX * 0.5).toFixed(1)}" y="${subY.toFixed(1)}" text-anchor="middle" fill="#f1f5f9" fill-opacity="0.92" font-size="${subFz.toFixed(1)}" font-weight="600" letter-spacing="${(subFz * 0.48).toFixed(1)}">${subtitle}</text><g filter="url(#tbShd${seed})">${layers}<text x="${(width / 2 + driftX).toFixed(1)}" y="${mainY.toFixed(1)}" text-anchor="middle" fill="url(#tbFace${seed})" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1.5" font-size="${fz.toFixed(1)}" font-weight="900" letter-spacing="${tracking}">${title}</text></g></g>${badgeSvg}`;
+  } else if (input.componentId === "HostOrbitCards") {
+    skipCommon = true;
+    const mode = String(props.layerMode ?? "preview").toLowerCase();
+    const showBack = mode !== "front";
+    const showFront = mode !== "back";
+    const showSubject = mode === "preview";
+    const bgAlpha = mode === "preview" ? Math.max(0.2, Math.min(1, n(props.backgroundOpacity, 0.92))) : Math.max(0, Math.min(1, n(input.props?.backgroundOpacity, 0)));
+    const phase = (frame / 150) * Math.PI * 2;
+    const cx = width * 0.5;
+    const cy = height * 0.56;
+    const rx = width * 0.36;
+    const ry = height * 0.12;
+    const cardSpecs = [
+      { label: items[0] || "Model Picker", kind: "picker", accent: "#22c55e" },
+      { label: items[1] || "Code Runner", kind: "code", accent: "#f97316" },
+      { label: items[2] || "Agent Orbit", kind: "radar", accent: "#38bdf8" },
+      { label: "Prompt Stream", kind: "code", accent: "#a78bfa" },
+      { label: "Benchmark", kind: "bars", accent: "#f59e0b" },
+      { label: "Deploy Live", kind: "radar", accent: "#10b981" },
+    ];
+    const orbitNodes = cardSpecs.map((spec, idx) => {
+      const ang = phase + (idx / cardSpecs.length) * Math.PI * 2 - 0.85;
+      const z = Math.cos(ang);
+      const x = cx + Math.sin(ang) * rx;
+      const y = cy + Math.sin(ang) * ry * 0.35 + z * (height * 0.085);
+      const sc = 0.54 + ((z + 1) / 2) * 0.54;
+      const op = z < 0 ? 0.55 + ((z + 1) / 2) * 0.28 : 0.94 + z * 0.06;
+      return { ...spec, idx, x, y, z, sc, op };
+    }).sort((a, b) => a.z - b.z);
+    const drawCard = (node: typeof orbitNodes[number]) => {
+      const cw = width * 0.255;
+      const ch = height * 0.42;
+      const tx = node.x;
+      const ty = node.y;
+      const isHero = node.kind === "picker";
+      const rows = isHero
+        ? `<text x="${(-cw * 0.42).toFixed(1)}" y="${(-ch * 0.34).toFixed(1)}" fill="#94a3b8" font-size="${(ch * 0.075).toFixed(1)}" font-weight="700">Model</text><rect x="${(-cw * 0.44).toFixed(1)}" y="${(-ch * 0.06).toFixed(1)}" width="${(cw * 0.88).toFixed(1)}" height="${(ch * 0.14).toFixed(1)}" rx="6" fill="${node.accent}" fill-opacity="0.22" stroke="${node.accent}" stroke-width="1.4"/><text x="${(-cw * 0.39).toFixed(1)}" y="${(ch * 0.035).toFixed(1)}" fill="#ffffff" font-size="${(ch * 0.075).toFixed(1)}" font-weight="800">${subtitle || node.label}</text>${[-0.22, 0.16, 0.28].map((ryOff, rIdx) => `<rect x="${(-cw * 0.42).toFixed(1)}" y="${(ch * ryOff).toFixed(1)}" width="${(cw * (0.64 + (rIdx % 2) * 0.14)).toFixed(1)}" height="${(ch * 0.045).toFixed(1)}" rx="3" fill="#cbd5e1" fill-opacity="${rIdx === 0 ? 0.6 : 0.28}"/>`).join("")}<polygon points="${(-cw * 0.08).toFixed(1)},${(ch * 0.02).toFixed(1)} ${(-cw * 0.08).toFixed(1)},${(ch * 0.22).toFixed(1)} ${(cw * 0.01).toFixed(1)},${(ch * 0.15).toFixed(1)} ${(cw * 0.08).toFixed(1)},${(ch * 0.17).toFixed(1)}" fill="#0f172a" stroke="#ffffff" stroke-width="2"/>`
+        : node.kind === "radar"
+          ? `<circle cx="0" cy="${(ch * 0.06).toFixed(1)}" r="${(ch * 0.24).toFixed(1)}" fill="none" stroke="${node.accent}" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="6 4"/><circle cx="0" cy="${(ch * 0.06).toFixed(1)}" r="${(ch * 0.14).toFixed(1)}" fill="none" stroke="#e2e8f0" stroke-opacity="0.5" stroke-width="1.2"/><circle cx="${(ch * 0.14).toFixed(1)}" cy="${(ch * 0.02).toFixed(1)}" r="4" fill="${node.accent}"/><text x="${(-cw * 0.42).toFixed(1)}" y="${(-ch * 0.30).toFixed(1)}" fill="#e2e8f0" font-size="${(ch * 0.082).toFixed(1)}" font-weight="800">${node.label}</text>`
+          : `<text x="${(-cw * 0.42).toFixed(1)}" y="${(-ch * 0.30).toFixed(1)}" fill="#e2e8f0" font-size="${(ch * 0.082).toFixed(1)}" font-weight="800">${node.label}</text><rect x="${(-cw * 0.42).toFixed(1)}" y="${(-ch * 0.12).toFixed(1)}" width="${(cw * 0.84).toFixed(1)}" height="${(ch * 0.12).toFixed(1)}" rx="5" fill="${node.accent}" fill-opacity="0.18" stroke="${node.accent}" stroke-width="1.2"/>${[0.08, 0.20, 0.31].map((ryOff, rIdx) => `<rect x="${(-cw * 0.42).toFixed(1)}" y="${(ch * ryOff).toFixed(1)}" width="${(cw * (0.72 - rIdx * 0.14)).toFixed(1)}" height="${(ch * 0.045).toFixed(1)}" rx="3" fill="#94a3b8" fill-opacity="0.38"/>`).join("")}`;
+      return `<g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) scale(${node.sc.toFixed(3)})" opacity="${node.op.toFixed(3)}"${node.z >= 0 ? ` filter="url(#hoShd${seed})"` : ""}><rect x="${(-cw / 2).toFixed(1)}" y="${(-ch / 2).toFixed(1)}" width="${cw.toFixed(1)}" height="${ch.toFixed(1)}" rx="14" fill="#0b0f19" fill-opacity="${node.z >= 0 ? "0.94" : "0.84"}" stroke="${node.z >= 0 ? node.accent : "#475569"}" stroke-opacity="${node.z >= 0 ? "0.62" : "0.38"}" stroke-width="1.6"/>${rows}</g>`;
+    };
+    const backCards = orbitNodes.filter((node) => node.z < 0).map(drawCard).join("");
+    const frontCards = orbitNodes.filter((node) => node.z >= 0).map(drawCard).join("");
+    const titleColor = esc(props.accentColor ?? "#fde047");
+    const titleTokens = title.split(/\s+/);
+    const line1 = titleTokens.length >= 2 ? titleTokens.slice(0, Math.ceil(titleTokens.length / 2)).join(" ") : title;
+    const line2 = titleTokens.length >= 2 ? titleTokens.slice(Math.ceil(titleTokens.length / 2)).join(" ") : "";
+    const titleFz = Math.min(height * 0.18, width * 0.095);
+    const backTitle = `<g filter="url(#hoShd${seed})"><text x="${(width * 0.24).toFixed(1)}" y="${(height * 0.22).toFixed(1)}" text-anchor="middle" fill="${titleColor}" font-size="${titleFz.toFixed(1)}" font-weight="900" letter-spacing="-1">${line1}</text>${line2 ? `<text x="${(width * 0.24).toFixed(1)}" y="${(height * 0.39).toFixed(1)}" text-anchor="middle" fill="${titleColor}" font-size="${titleFz.toFixed(1)}" font-weight="900" letter-spacing="-1">${line2}</text>` : ""}</g>`;
+    const subjectGuide = `<g opacity="0.92"><ellipse cx="${cx.toFixed(1)}" cy="${(height * 0.30).toFixed(1)}" rx="${(width * 0.088).toFixed(1)}" ry="${(height * 0.165).toFixed(1)}" fill="url(#hoSub${seed})"/><path d="M ${(cx - width * 0.21).toFixed(1)} ${height} C ${(cx - width * 0.19).toFixed(1)} ${(height * 0.56).toFixed(1)}, ${(cx - width * 0.10).toFixed(1)} ${(height * 0.49).toFixed(1)}, ${cx.toFixed(1)} ${(height * 0.49).toFixed(1)} C ${(cx + width * 0.10).toFixed(1)} ${(height * 0.49).toFixed(1)}, ${(cx + width * 0.19).toFixed(1)} ${(height * 0.56).toFixed(1)}, ${(cx + width * 0.21).toFixed(1)} ${height} Z" fill="url(#hoSub${seed})" stroke="#64748b" stroke-opacity="0.35" stroke-width="1.5"/></g>`;
+    body = `<defs><radialGradient id="hoBg${seed}" cx="50%" cy="42%" r="68%"><stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#090d16"/></radialGradient><linearGradient id="hoSub${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#475569"/><stop offset="100%" stop-color="#1e293b"/></linearGradient><filter id="hoShd${seed}" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#020617" flood-opacity="0.62"/></filter><filter id="shd${seed}" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.25"/></filter></defs>${bgAlpha > 0 ? `<rect width="100%" height="100%" fill="url(#hoBg${seed})" fill-opacity="${bgAlpha.toFixed(2)}"/>` : ""}${showBack ? backTitle + backCards : ""}${showSubject ? subjectGuide : ""}${showFront ? frontCards : ""}${badgeSvg}`;
   } else if (input.componentId === "LiquidGlassCard") {
     const sweepX = ((frame * 14) % (width + 260)) - 180;
     body = `<rect x="8" y="8" width="${width - 16}" height="${height - 16}" rx="22" fill="url(#g${seed})" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.5"/><rect x="${sweepX}" y="-40" width="90" height="${height + 80}" fill="#ffffff" fill-opacity="0.22" transform="rotate(18 ${sweepX} ${height / 2})"/><text x="36" y="48" fill="${accent}" font-size="15" font-weight="800" letter-spacing="3">LIQUID GLASS · ${title}</text><text x="36" y="${height * 0.68}" fill="#ffffff" font-size="${Math.min(82, height * 0.34)}" font-weight="900" filter="url(#glow${seed})">${value || "98.4%"}</text><text x="${width - 36}" y="${height * 0.66}" text-anchor="end" fill="#e2e8f0" font-size="16" font-weight="600">${subtitle}</text><rect x="36" y="${height - 28}" width="${(width - 72) * progress}" height="5" rx="3" fill="url(#g${seed})"/>`;
@@ -497,12 +549,12 @@ function renderWithItem(input: MotionSvgInput, item: ReturnType<typeof getMotion
     skipCommon = true;
     const s = Math.min(width / 1920, height / 1080);
     const mode = String(props.mode ?? "behind-text");
-    const counter = String(props.counter ?? (mode === "keyword-tunnel" ? "2 / 50" : mode === "photo-wall" ? "3 / 50" : "1 / 50"));
-    const slug = String(props.slug ?? (mode === "keyword-tunnel" ? "flying-words" : mode === "photo-wall" ? "gallery-wall-dolly" : "behind-text-title"));
-    const tags = String(props.tags ?? (mode === "keyword-tunnel" ? "P2 高频|字幕花字|能量·中" : mode === "photo-wall" ? "P1 高频|素材呈现|能量·中" : "P1 高频|人物互动|能量·中|✓ 含你的实拍透明抠像形象")).split("|").filter(Boolean);
-    const desc = String(props.description ?? (mode === "keyword-tunnel" ? "深底上 22 个名词按黄金角铺在扁椭圆截面，沿 z 轴从 -1750 匀速飞到 +800 穿过相机平面，生命曲线前亮中压末拖尾。" : mode === "photo-wall" ? "三张平级案例挂在 rotateY -12° 的 3D 墙上，相机全景推近停靠逐张展示，其余压暗虚化，拉回全景收尾。" : "超大标题 0.6s 从人物身后升起、字距由松收紧，下缘被人物剪影遮住；hold 期间反向极缓漂移，读出伪 3D 层次。"));
-    const useCase = String(props.useCase ?? (mode === "keyword-tunnel" ? "名词科普片的开场底层、片头片尾的信息量垫底、能力清单的动态背景、纵深穿越感转场垫层。" : mode === "photo-wall" ? "作品集/案例集巡览、三个方案巡完再拉回比较、口播逐个讲完还要看全貌的段落。" : "开场题眼、章节大标题、结尾点题；vlog 化 / 电影感调性的真人出镜口播。"));
-    const pacing = String(props.pacing ?? (mode === "keyword-tunnel" ? "6.0s（0–0.6 整层淡入 → 匀速两整圈 → 5.5–6.0 淡出）；成片时长可随口播调整" : mode === "photo-wall" ? "8.2s（全景 0.8 → 三站各 1.0 + 0.9 → 拉回 1.2 → 退场 0.4）" : "起手延迟 0.4s + 标题升起 0.6s，小字晚 0.35s 跟进；hold 漂移周期 8s 循环"));
+    const counter = String(props.counter ?? (mode === "keyword-tunnel" ? "2 / 12" : mode === "photo-wall" ? "3 / 12" : "1 / 12"));
+    const slug = String(props.slug ?? (mode === "keyword-tunnel" ? "KeywordTunnel" : mode === "photo-wall" ? "PhotoWallPan" : "TextBehindSubject"));
+    const tags = String(props.tags ?? (mode === "keyword-tunnel" ? "内置组件|空间景深|SVG 渲染" : mode === "photo-wall" ? "内置组件|案例巡览|SVG 渲染" : "内置组件|人物合成|SVG 渲染")).split("|").filter(Boolean);
+    const desc = String(props.description ?? (mode === "keyword-tunnel" ? "Kanvis Studio 内置 3D 景深词云径向隧道组件，支持自定义关键词列表与光晕主色。" : mode === "photo-wall" ? "Kanvis Studio 内置三卡案例横向推轨展示组件，支持逐卡聚焦与全局回览。" : "Kanvis Studio 内置人物身后大字景深标题组件，配合透明抠像图层形成立体层次。"));
+    const useCase = String(props.useCase ?? (mode === "keyword-tunnel" ? "概念科普开场背景与关键词视觉铺底。" : mode === "photo-wall" ? "多案例依次展示与全局对比段落。" : "开场标题、章节引题与核心金句强调。"));
+    const pacing = String(props.pacing ?? (mode === "keyword-tunnel" ? "时长随时间轴片段长度自动适配" : mode === "photo-wall" ? "时长随时间轴片段长度自动适配" : "时长随时间轴片段长度自动适配"));
     const wrapLines = (str: string, maxChars: number) => {
       const out: string[] = [];
       let cur = "";

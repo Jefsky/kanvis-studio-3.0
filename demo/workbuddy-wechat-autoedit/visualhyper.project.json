@@ -1,23 +1,23 @@
 {
   "schemaVersion": "0.1",
   "projectId": "project-workbuddy-wechat-autoedit-20261215",
-  "revision": 1,
+  "revision": 2,
   "status": "exported",
   "createdAt": "2026-12-15T04:05:00.000Z",
-  "updatedAt": "2026-12-15T04:05:00.000Z",
+  "updatedAt": "2026-12-15T11:30:00.000Z",
   "metadata": {
-    "title": "WorkBuddy 操控微信 · AI 自动剪辑实操演示",
-    "description": "真实数字人口播 + 零错字字幕轨 + Kanvis 原创 SVG 动效卡片自动编排，支持静音气口检测与人机审片批注。"
+    "title": "WorkBuddy 操控微信 · 多轨可编辑 AI 自动剪辑工程",
+    "description": "纯净无硬字幕口播底片 + 分段可拖拽画中画素材块 + 10 套 Kanvis 原创 SVG 动效卡片 + 99 条可编辑零错字字幕。"
   },
   "source": {
     "kind": "markdown",
-    "title": "WorkBuddy 操控微信 · AI 自动剪辑演示"
+    "title": "WorkBuddy 操控微信 · 多轨可编辑工程"
   },
   "settings": {
     "width": 1920,
     "height": 1080,
     "fps": 30,
-    "durationMs": 206100,
+    "durationMs": 206040,
     "style": "knowledge-card"
   },
   "approvals": {
@@ -26,12 +26,48 @@
   },
   "assets": [
     {
-      "id": "asset-workbuddy-main",
+      "id": "asset-avatar-clean",
       "kind": "video",
-      "name": "WorkBuddy操控微信_横屏精讲.mp4",
-      "relativePath": "media/workbuddy_wechat.mp4",
+      "name": "纯净数字人口播底片（无硬字幕）.mp4",
+      "relativePath": "media/workbuddy_avatar_clean.mp4",
       "mimeType": "video/mp4",
-      "durationMs": 206100
+      "durationMs": 206040
+    },
+    {
+      "id": "asset-demo-crop",
+      "kind": "video",
+      "name": "WorkBuddy实测操控微信录屏.mp4",
+      "relativePath": "media/clean_05_demo_crop.mp4",
+      "mimeType": "video/mp4",
+      "durationMs": 7967
+    },
+    {
+      "id": "asset-img-settings",
+      "kind": "image",
+      "name": "01_WorkBuddy设置界面.png",
+      "relativePath": "media/clean_01_settings.png",
+      "mimeType": "image/png"
+    },
+    {
+      "id": "asset-img-auth",
+      "kind": "image",
+      "name": "02_桌面操控授权弹窗.png",
+      "relativePath": "media/clean_02_auth_full.png",
+      "mimeType": "image/png"
+    },
+    {
+      "id": "asset-img-exec",
+      "kind": "image",
+      "name": "03_自然语言执行日志.png",
+      "relativePath": "media/clean_03_exec.png",
+      "mimeType": "image/png"
+    },
+    {
+      "id": "asset-img-wechat",
+      "kind": "image",
+      "name": "04_微信群聊发送实测.png",
+      "relativePath": "media/clean_04_wechat_window.png",
+      "mimeType": "image/png"
     }
   ],
   "scenes": [],

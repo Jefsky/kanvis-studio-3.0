@@ -164,7 +164,10 @@ export function ArtifactCanvas({
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video) {
+      onPlayingChange(!playing);
+      return;
+    }
     if (playing) void video.play().catch(() => onPlayingChange(false));
     else video.pause();
   }, [onPlayingChange, playing]);
@@ -215,7 +218,8 @@ export function ArtifactCanvas({
     }
   }, [anyAudioMuted, audioBlocked, canvas, currentFrame, muted, playing, previewAudioSrc]);
   useEffect(() => {
-    if (!previewUrl || !canvas || !playing) return;
+    if (!canvas || !playing) return;
+    if (!previewUrl && videoRef.current) return;
     const startedAt = performance.now();
     const startFrame = currentFrame;
     let animationFrame = 0;
@@ -307,7 +311,10 @@ export function ArtifactCanvas({
       return;
     }
     const video = videoRef.current;
-    if (!video) return;
+    if (!video) {
+      onPlayingChange(!playing);
+      return;
+    }
     if (video.paused) {
       void video.play().then(() => onPlayingChange(true)).catch(() => onPlayingChange(false));
     } else {
